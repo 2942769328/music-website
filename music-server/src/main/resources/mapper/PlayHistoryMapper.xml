@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.yin.mapper.PlayHistoryMapper">
+    <resultMap id="BaseResultMap" type="com.example.yin.model.domain.PlayHistory">
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="consumer_id" property="consumerId" jdbcType="INTEGER" />
+        <result column="song_id" property="songId" jdbcType="INTEGER" />
+        <result column="play_time" property="playTime" jdbcType="INTEGER" />
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" />
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        id, consumer_id, song_id, play_time, create_time, update_time
+    </sql>
+    
+    <select id="selectByConsumerId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM play_history
+        WHERE consumer_id = #{consumerId}
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectLatestByConsumerIdAndSongId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM play_history
+        WHERE consumer_id = #{consumerId} AND song_id = #{songId}
+        ORDER BY create_time DESC
+        LIMIT 1
+    </select>
+</mapper>

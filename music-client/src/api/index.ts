@@ -96,3 +96,12 @@ const HttpManager = {
 
 
 export { HttpManager };
+
+
+// 播放历史 API
+// 添加播放历史
+addPlayHistory: (playHistory) => post(`/playHistory/add`, playHistory),
+// 根据用户ID获取播放历史列表
+getPlayHistoryByConsumerId: (consumerId) => get(`/playHistory/detail?consumerId=${consumerId}`),
+// 获取用户播放历史统计
+getPlayHistoryStatistics: (consumerId) => get(`/playHistory/statistics?consumerId=${consumerId}`),

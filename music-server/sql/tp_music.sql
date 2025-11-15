@@ -333,3 +333,22 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2023-04-25 22:12:48
+-- Table structure for table `play_history`
+DROP TABLE IF EXISTS `play_history`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `play_history` (
+                                `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+                                `consumer_id` int(10) unsigned NOT NULL,
+                                `song_id` int(10) unsigned NOT NULL,
+                                `play_time` datetime NOT NULL COMMENT '播放时长（秒）',
+                                `create_time` datetime NOT NULL COMMENT '播放时间',
+                                `update_time` datetime NOT NULL,
+                                PRIMARY KEY (`id`),
+                                KEY `consumer_id` (`consumer_id`),
+                                KEY `song_id` (`song_id`),
+                                KEY `create_time` (`create_time`),
+                                CONSTRAINT `play_history_ibfk_1` FOREIGN KEY (`consumer_id`) REFERENCES `consumer` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+                                CONSTRAINT `play_history_ibfk_2` FOREIGN KEY (`song_id`) REFERENCES `song` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
